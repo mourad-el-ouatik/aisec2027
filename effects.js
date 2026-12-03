@@ -29,7 +29,7 @@ function initIntro(){
   const len=shape.getTotalLength();
   outline.style.setProperty('--len',len);
   const mobile=innerWidth<820,DUR=mobile?3000:3800;
-  const msgs=[[0,'TRACING THE KINGDOM...'],[34,'MAPPING THE SAHARA...'],[66,'LOCATING DAKHLA...'],[92,'ATLANTIC NODE: ONLINE'],[100,'SIGNAL RECEIVED']];
+  const msgs=[[0,'TRACING THE KINGDOM...'],[34,'MAPPING THE SAHARA...'],[50,'LOCATING LAAYOUN...'],[72,'LOCATING DAKHLA...'],[92,'ATLANTIC NODE: ONLINE'],[100,'SIGNAL RECEIVED']];
   let raf,ready=false,leaving=false,t0=null;
   const ease=p=>p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;
 
@@ -48,7 +48,7 @@ function initIntro(){
   function traced(){
     outline.style.strokeDashoffset=0;
     intro.classList.add('is-traced');
-    setTimeout(()=>{if(leaving)return;ready=true;intro.classList.add('is-ready');enter.tabIndex=0;enter.focus({preventScroll:true})},mobile?1700:2600);
+    setTimeout(()=>{if(leaving)return;ready=true;intro.classList.add('is-ready');enter.tabIndex=0;enter.focus({preventScroll:true})},mobile?3600:4300);
   }
   function leave(fast){
     if(leaving)return;leaving=true;cancelAnimationFrame(raf);

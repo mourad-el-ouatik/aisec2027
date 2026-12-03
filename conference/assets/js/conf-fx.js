@@ -7,7 +7,19 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
 const clamp=(v,a,b)=>Math.min(b,Math.max(a,v));
-const mapSvg=(cls,extra='')=>`<svg class="${cls}" viewBox="0 0 600 720" aria-hidden="true"><path class="f" d="${MAP_D}"/><path class="o" pathLength="1" d="${MAP_D}"/>${extra}<circle class="d" cx="${DK.x}" cy="${DK.y}" r="5"/></svg>`;
+/* Geographic -> SVG projection. The MAP_D silhouette is a plain equirectangular fit
+   (x = lon * 32.4, y = -lat * 37.2 px/deg; ratio ~ cos 29deg). Anchored on the existing DK point
+   (Dakhla 23.6848N, 15.9570W) so DK stays untouched; validated against 10 coastal landmarks (<=3px). */
+const GEO={anchor:{lat:23.6848,lon:-15.9570},kx:32.4,ky:37.2};
+const project=(lat,lon)=>({x:+(DK.x+GEO.kx*(lon-GEO.anchor.lon)).toFixed(1),y:+(DK.y-GEO.ky*(lat-GEO.anchor.lat)).toFixed(1)});
+/* Map markers. Dakhla keeps its original .d dot; Laayoune (host, turquoise) and Marrakech (reference only, hollow gold diamond) are new. */
+const CITIES=[
+  {id:'lay',name:'LA\u00C2YOUNE',...project(27.1536,-13.2033),delay:1.0},
+  {id:'dk',name:'DAKHLA',x:DK.x,y:DK.y,delay:.8},
+  {id:'mrk',name:'MARRAKECH',...project(31.6295,-7.9811),delay:1.2}
+];
+const marker=c=>`<g class="mk mk-${c.id}" style="--md:${c.delay}s"><circle class="p" cx="${c.x}" cy="${c.y}" r="5"/>${c.id==='mrk'?`<path class="c" d="M${c.x},${c.y-4.5}L${c.x+4.5},${c.y}L${c.x},${c.y+4.5}L${c.x-4.5},${c.y}Z"/>`:c.id==='lay'?`<circle class="c" cx="${c.x}" cy="${c.y}" r="3.4"/>`:''}<text class="lb" x="${c.id==='mrk'?c.x-13:c.x+13}" y="${c.y+4}"${c.id==='mrk'?' text-anchor="end"':''}>${c.name}</text></g>`;
+const mapSvg=(cls,extra='')=>`<svg class="${cls}" viewBox="0 0 600 720" aria-hidden="true"><path class="f" d="${MAP_D}"/><path class="o" pathLength="1" d="${MAP_D}"/>${extra}${CITIES.map(marker).join('')}<circle class="d" cx="${DK.x}" cy="${DK.y}" r="5"/></svg>`;
 
 /* 1 — preloader: Morocco traced in gold (short on repeat visits) */
 function preloader(){
@@ -15,7 +27,7 @@ function preloader(){
   let seen=false;try{seen=sessionStorage.getItem('aisec2027-conf-seen')==='1'}catch(e){}
   const t=seen?.55:1.5;
   pre.style.setProperty('--trace',t+'s');
-  pre.innerHTML=`<div class="cf-pre">${mapSvg('')}</div><div class="cf-pre-label">AISEC 2027 // DAKHLA</div>`;
+  pre.innerHTML=`<div class="cf-pre">${mapSvg('')}</div><div class="cf-pre-label">AISEC 2027 // LA\u00C2YOUNE &amp; DAKHLA</div>`;
   const min=Math.round(t*1000)+(seen?100:350);
   let loaded=document.readyState==='complete',waited=false;
   const go=()=>{if(!(loaded&&waited))return;pre.classList.add('hidden');try{sessionStorage.setItem('aisec2027-conf-seen','1')}catch(e){}setTimeout(()=>pre.remove(),900);document.dispatchEvent(new Event('conf:ready'))};

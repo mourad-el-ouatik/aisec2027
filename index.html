@@ -21,7 +21,7 @@
   <button class="mi-skip" id="miSkip" type="button">Skip intro <span aria-hidden="true">▸▸</span></button>
   <div class="mi-stage">
     <div class="mi-map">
-      <svg class="mi-svg" viewBox="0 0 600 720" role="img" aria-label="Map of Morocco, including the Sahara, with Dakhla highlighted">
+      <svg class="mi-svg" viewBox="0 0 600 720" role="img" aria-label="Map of Morocco, including the Sahara, with Laayoun and Dakhla highlighted">
   <defs>
     <linearGradient id="miGold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--gold-light)"/><stop offset=".5" stop-color="var(--sand)"/><stop offset="1" stop-color="var(--gold-light)"/></linearGradient>
     <radialGradient id="miFill" cx="50%" cy="60%" r="65%"><stop offset="0" stop-color="var(--sand)" stop-opacity=".22"/><stop offset="1" stop-color="var(--sand-deep)" stop-opacity=".04"/></radialGradient>
@@ -34,8 +34,9 @@
   <g clip-path="url(#miClip)"><rect class="mi-scan" x="0" y="0" width="600" height="40"/></g>
   <use class="mi-outline" id="miOutline" href="#miShape" filter="url(#miGlow)"/>
   <circle class="mi-pen" id="miPen" r="4" cx="0" cy="0"/>
-  <path class="mi-arc" id="miArc" d="M335.2,247.4Q136.1,382.6 77.1,537.9"/>
-  <circle class="mi-city" cx="371.8" cy="155.3" r="2.4" style="--i:0"/><circle class="mi-city" cx="347.8" cy="172.8" r="2.4" style="--i:1"/><circle class="mi-city" cx="404.6" cy="86.8" r="2.4" style="--i:2"/><circle class="mi-city" cx="282.9" cy="292.8" r="2.4" style="--i:3"/><circle class="mi-city" cx="166.3" cy="413.8" r="2.4" style="--i:4"/>
+  <path class="mi-arc" id="miArc" d="M335.2,247.4Q205,315 166.3,413.8"/>
+  <path class="mi-arc mi-arc-2" id="miArc2" d="M166.3,413.8Q118,470 77.1,537.9"/>
+  <circle class="mi-city" cx="371.8" cy="155.3" r="2.4" style="--i:0"/><circle class="mi-city" cx="347.8" cy="172.8" r="2.4" style="--i:1"/><circle class="mi-city" cx="404.6" cy="86.8" r="2.4" style="--i:2"/><circle class="mi-city" cx="282.9" cy="292.8" r="2.4" style="--i:3"/>
   <circle class="mi-node" cx="335.2" cy="247.4" r="3.5"/>
   <text class="mi-lbl mi-lbl-mk" x="345.2" y="239.4">MARRAKECH</text>
   <g class="mi-dakhla" transform="translate(77.1 537.9)">
@@ -45,10 +46,17 @@
     <text class="mi-lbl mi-lbl-dk" x="50" y="-50">DAKHLA</text>
     <text class="mi-lbl mi-lbl-sub" x="50" y="-34">23.68°N · 15.96°W</text>
   </g>
+  <g class="mi-laayoun" transform="translate(166.3 413.8)">
+    <circle class="mi-ping" r="6"/><circle class="mi-ping mi-ping-2" r="6"/>
+    <circle class="mi-ly-dot" r="5"/>
+    <path class="mi-lead" d="M-8,-8 L-44,-44 L-120,-44"/>
+    <text class="mi-lbl mi-lbl-dk" x="-50" y="-50" text-anchor="end">LAAYOUN</text>
+    <text class="mi-lbl mi-lbl-sub" x="-50" y="-34" text-anchor="end">27.15°N · 13.20°W</text>
+  </g>
 </svg>
     </div>
     <div class="mi-copy">
-      <span class="mi-kicker">07th Edition Dakhla · Morocco</span>
+      <span class="mi-kicker">07th Edition Marrakech · Laayoun · Dakhla · Morocco</span>
       <h2 class="mi-title"><span>AISEC</span><span class="mi-outline-text">2027</span></h2>
       <p class="mi-tag">The future rises from the Sahara dunes.</p>
       <div class="mi-progress" aria-hidden="true"><span id="miBar"></span></div>
@@ -102,7 +110,7 @@
       <h1 class="hero-title"><span>AISEC 2027</span></h1>
       <div class="hero-meta">
         <span class="hero-meta-item">Artificial Intelligence × Cybersecurity International Summit</span>
-        <span class="hero-meta-item">DAKHLA · MOROCCO · 7 - 9 May 2027</span>
+        <span class="hero-meta-item">MARRAKECH · LAAYOUN · DAKHLA · MOROCCO · 7 - 9 May 2027</span>
       </div>
       <p class="hero-subtitle">THE FUTURE RISES FROM THE SAHARA DUNES.</p>
       <div class="countdown-bar" aria-label="Countdown to AISEC 2027" aria-live="off">
@@ -133,7 +141,7 @@
     <div class="section-head fade-in"><div><div class="section-tag">01 / Manifesto</div><h2 class="section-title">The future rises from the Sahara <span class="highlight">Dunes</span></h2></div></div>
     <div class="manifesto-layout">
       <div class="manifesto-copy fade-in">
-        <p>AISEC 2027 takes place in Dakhla at a historic moment for regional cooperation, technological development and the future of the Moroccan Sahara.</p>
+        <p>AISEC 2027 takes place in Laayoun and Dakhla at a historic moment for regional cooperation, technological development and the future of the Moroccan Sahara.</p>
         <div class="manifesto-columns">
           <div><span class="manifesto-index">01</span><h3>Research</h3><p>Questions, methods and ideas that move responsible AI and cyber resilience forward.</p></div>
           <div><span class="manifesto-index">02</span><h3>Industry</h3><p>Builders and operators translating intelligence into secure systems with real-world impact.</p></div>
@@ -539,23 +547,35 @@
 <section id="venue" class="venue-section">
   <div class="venue-topography" aria-hidden="true"><span></span><span></span><span></span><span></span></div>
   <div class="section-wrap venue-wrap">
-    <div class="section-head fade-in"><div><div class="section-tag">06 / The node</div><h2 class="section-title">Dakhla, <span class="highlight">Atlantic gateway</span></h2></div></div>
+    <div class="section-head fade-in">
+      <div>
+        <div class="section-tag">06 / The destination</div>
+        <h2 class="section-title">Laâyoune & Dakhla, <span class="highlight">One Vision</span></h2>
+      </div>
+    </div>
+
     <div class="venue-grid">
       <div class="venue-copy fade-in">
-        <p class="venue-lead">A point of convergence between Sahara, Atlantic, Africa, the Arab world and Europe.</p>
-        <p>Dakhla gives AISEC 2027 a living geography for exchange: a place to connect research, responsible innovation and secure digital infrastructures across regions.</p>
+        <p class="venue-lead">Two cities. One vision. A meeting point between the Sahara, the Atlantic and the future of technology.</p>
+
+        <p>From the dynamic urban landscape of Laâyoune to the Atlantic horizons of Dakhla, AISEC 2027 brings together two remarkable destinations to celebrate artificial intelligence, cybersecurity and digital innovation. Together, they provide a unique setting for scientific exchange, collaboration and shaping the digital future of Africa.</p>
+
         <div class="venue-pillars">
-          <div><span>01</span><strong>Atlantic Gateway</strong></div>
-          <div><span>02</span><strong>Saharan Territory</strong></div>
-          <div><span>03</span><strong>Innovation Hub</strong></div>
-          <div><span>04</span><strong>Africa–Arab World Link</strong></div>
+          <div><span>01</span><strong>Atlantic Horizons</strong></div>
+          <div><span>02</span><strong>Saharan Heritage</strong></div>
+          <div><span>03</span><strong>Innovation & Research</strong></div>
+          <div><span>04</span><strong>Africa–Global Connections</strong></div>
         </div>
-        <p class="venue-note">Venue and access details: <strong>Comming Soon</strong></p>
+
+        <p class="venue-note">Venue and access details: <strong>Coming Soon</strong></p>
       </div>
-        <div class="venue-video fade-in"><video autoplay muted loop controls playsinline preload="none">
+
+      <div class="venue-video fade-in">
+        <video autoplay muted loop controls playsinline preload="none">
           <source src="Dakhla.mp4" type="video/mp4">
           Votre navigateur ne supporte pas la lecture de vidéo.
-        </video></div>
+        </video>
+      </div>
     </div>
   </div>
 </section>
@@ -782,12 +802,12 @@
 
 <footer>
   <div class="footer-inner">
-    <div class="footer-brand"><div class="logo">AI<span>SEC</span> 2027</div><p>International Summit on AI &amp; Cybersecurity.<br>Dakhla, Moroccan Sahara — <strong>Comming Soon</strong><br><span class="footer-placeholder">Coordinates: Comming Soon</span></p></div>
+    <div class="footer-brand"><div class="logo">AI<span>SEC</span> 2027</div><p>International Summit on AI &amp; Cybersecurity.<br>laayoun & Dakhla, Moroccan Sahara — <strong>Comming Soon</strong><br><span class="footer-placeholder">Coordinates: Comming Soon</span></p></div>
     <div class="footer-col"><h5>Navigation</h5><a href="#home">Home</a><a href="#about">About</a><a href="#event">Program</a><a href="#team">Speakers</a><a href="#client">Sponsors</a><a href="#editions">Past Editions</a></div>
     <div class="footer-col"><h5>Events</h5><a href="conference/index.html">Scientific Conference</a><a href="ctf/index.html">CTF Competition</a><a href="hackathon/index.html">Hackathon</a><a href="conference/registration.html">Registration</a></div>
     <div class="footer-col"><h5>Contact</h5><a href="mailto:a.abouelkalam@uca.ac.ma">a.abouelkalam@uca.ac.ma</a><a href="https://ensa-marrakech.uca.ma" target="_blank" rel="noopener">ENSA Marrakech</a><a href="https://uca.ma" target="_blank" rel="noopener">Cadi Ayyad University</a></div>
   </div>
-  <div class="footer-bottom"><p>&#169; 2027 <span>AISEC Summit</span> &#8212; All rights reserved</p> <p><span>DAKHLA</span> &#183; SOON</p></div>
+  <div class="footer-bottom"><p>&#169; 2027 <span>AISEC Summit</span> &#8212; All rights reserved</p> <p><span>MARRAKECH | LAAYOUN | DAKHLA</span> &#183; SOON</p></div>
 </footer>
 <script src="script.js"></script>
 <script src="effects.js"></script>

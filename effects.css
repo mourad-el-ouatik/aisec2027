@@ -62,6 +62,7 @@ html.has-intro .map-intro{display:block}
 .mi-lbl-dk{font-size:13px;fill:var(--gold-light);letter-spacing:.22em}
 .mi-lbl-sub{font-size:8px;fill:var(--signal)}
 .mi-dakhla .mi-dot{fill:var(--sunset);opacity:0;filter:drop-shadow(0 0 8px var(--sunset))}
+.mi-ly-dot{fill:var(--sunset);opacity:0;filter:drop-shadow(0 0 8px var(--sunset))}
 .mi-ping{fill:none;stroke:var(--sunset);stroke-width:1.2;opacity:0;transform-box:fill-box;transform-origin:center}
 .mi-lead{fill:none;stroke:var(--sand);stroke-width:1;stroke-dasharray:140;stroke-dashoffset:140}
 
@@ -71,18 +72,26 @@ html.has-intro .map-intro{display:block}
 .map-intro.is-traced .mi-node{animation:mi-pop .6s .35s var(--ease-out) forwards}
 .map-intro.is-traced .mi-lbl-mk{animation:mi-fade .8s .7s forwards}
 .map-intro.is-traced .mi-arc{animation:mi-fade .6s .9s forwards,mi-flow 1.6s 1s linear infinite}
-.map-intro.is-traced .mi-dakhla .mi-dot{animation:mi-pop .6s 1.5s var(--ease-out) forwards}
-.map-intro.is-traced .mi-ping{animation:mi-ping 2.4s 1.7s ease-out infinite}
-.map-intro.is-traced .mi-ping-2{animation-delay:2.5s}
-.map-intro.is-traced .mi-lead{animation:mi-draw .9s 1.9s var(--ease-out) forwards}
-.map-intro.is-traced .mi-lbl-dk{animation:mi-fade .6s 2.3s forwards}
-.map-intro.is-traced .mi-lbl-sub{animation:mi-fade .6s 2.5s forwards}
+.map-intro.is-traced .mi-arc-2{animation:mi-fade .6s 1.8s forwards,mi-flow 1.6s 1.9s linear infinite}
+.map-intro.is-traced .mi-dakhla .mi-dot{animation:mi-pop .6s 2.4s var(--ease-out) forwards}
+.map-intro.is-traced .mi-ping{animation:mi-ping 2.4s 2.6s ease-out infinite}
+.map-intro.is-traced .mi-ping-2{animation-delay:3.4s}
+.map-intro.is-traced .mi-lead{animation:mi-draw .9s 2.8s var(--ease-out) forwards}
+.map-intro.is-traced .mi-lbl-dk{animation:mi-fade .6s 3.2s forwards}
+.map-intro.is-traced .mi-lbl-sub{animation:mi-fade .6s 3.4s forwards}
+/* Laayoun : mêmes effets que Dakhla, mais plus tôt */
+.map-intro.is-traced .mi-laayoun .mi-ly-dot{animation:mi-pop .6s 1.5s var(--ease-out) forwards}
+.map-intro.is-traced .mi-laayoun .mi-ping{animation:mi-ping 2.4s 1.7s ease-out infinite}
+.map-intro.is-traced .mi-laayoun .mi-ping-2{animation-delay:2.5s}
+.map-intro.is-traced .mi-laayoun .mi-lead{animation:mi-draw .9s 1.9s var(--ease-out) forwards}
+.map-intro.is-traced .mi-laayoun .mi-lbl-dk{animation:mi-fade .6s 2.3s forwards}
+.map-intro.is-traced .mi-laayoun .mi-lbl-sub{animation:mi-fade .6s 2.5s forwards}
 @keyframes mi-fade{to{opacity:1}}
 @keyframes mi-pop{from{opacity:0;transform:scale(.2)}to{opacity:1;transform:scale(1)}}
 @keyframes mi-ping{0%{opacity:.9;transform:scale(.6)}100%{opacity:0;transform:scale(6)}}
 @keyframes mi-draw{to{stroke-dashoffset:0}}
 @keyframes mi-flow{to{stroke-dashoffset:-18}}
-.mi-city,.mi-node,.mi-dot{transform-box:fill-box;transform-origin:center}
+.mi-city,.mi-node,.mi-dot,.mi-ly-dot{transform-box:fill-box;transform-origin:center}
 
 /* copy column */
 .mi-copy{display:flex;flex-direction:column;align-items:flex-start;gap:0}
