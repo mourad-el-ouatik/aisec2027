@@ -184,3 +184,41 @@ document.querySelector('[role="tablist"]')?.addEventListener('keydown',event=>{
   buildSpDots();
   window.addEventListener('resize',()=>{ buildSpDots(); goSp(0); });
 })();
+
+
+/* Moves each speaker row one card at a time, in an endless loop. */
+(function () {
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  document.querySelectorAll('.sp-carousel').forEach(function (view) {
+    var track = view.querySelector('.sp-track');
+    var delay = Number(view.dataset.interval) || 1000; /* ms between two steps */
+    var hover = false, focus = false, visible = !('IntersectionObserver' in window), busy = false;
+
+    view.addEventListener('mouseenter', function () { hover = true; });
+    view.addEventListener('mouseleave', function () { hover = false; });
+    view.addEventListener('focusin', function () { focus = true; });
+    view.addEventListener('focusout', function () { focus = false; });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(view);
+    }
+
+    function finish() {
+      if (!busy) return;
+      busy = false;
+      track.classList.remove('is-stepping');
+      track.appendChild(track.firstElementChild); /* first card goes to the end */
+    }
+
+    setInterval(function () {
+      var cards = track.children;
+      if (busy || hover || focus || !visible || document.hidden || cards.length < 2) return;
+      /* nothing to scroll if every card already fits */
+      if (track.scrollWidth <= view.clientWidth) return;
+      busy = true;
+      track.style.setProperty('--step', (cards[1].offsetLeft - cards[0].offsetLeft) + 'px');
+      track.classList.add('is-stepping');
+      setTimeout(finish, 500);
+    }, delay);
+  });
+})();

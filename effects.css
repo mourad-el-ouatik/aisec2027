@@ -258,3 +258,19 @@ section[id]{scroll-margin-top:64px}
 #home .hero-title .fx-char{display:inline-block!important;clip-path:none!important;animation-name:fx-char!important;animation-duration:.9s!important;animation-fill-mode:forwards!important;animation-delay:calc(var(--c)*55ms + var(--base,0s))!important;opacity:0}
 html.has-intro:not(.intro-done) #home .hero-title .fx-char{animation-play-state:paused!important}
 @media(prefers-reduced-motion:reduce){#home .hero-title .fx-char{animation:none!important;opacity:1;transform:none;filter:none}}
+
+
+/* Speakers new design */
+
+.speakers-rows{display:flex;flex-direction:column;gap:3rem}
+.sp-group{min-width:0}
+.sp-group-title{font:400 clamp(1rem,2vw,1.35rem) var(--font-display);letter-spacing:.08em;text-transform:uppercase;color:var(--text-on-light);margin-bottom:1.25rem;padding-bottom:.6rem;border-bottom:1px solid var(--line-light)}
+#team .sp-carousel{overflow:hidden;padding-bottom:0}
+#team .sp-carousel .sp-track{display:flex;width:max-content;gap:1.25rem;padding:.5rem 0;transform:translateX(0);transition:none}
+#team .sp-carousel .sp-track .speaker-card{flex:0 0 clamp(220px,18vw,260px);width:auto}
+/* style.css forces transform:none!important on .sp-track, so the step needs !important too */
+#team .sp-carousel .sp-track.is-stepping{transform:translateX(calc(-1 * var(--step)))!important;transition:transform .45s var(--ease-out)}
+@media(max-width:768px){#team .sp-carousel .sp-track .speaker-card{flex-basis:72vw;max-width:300px}}
+/* reduced motion: no auto-movement, the visitor scrolls by hand */
+@media(prefers-reduced-motion:reduce){#team .sp-carousel{overflow-x:auto}}
+.sp-cta{display:flex;justify-content:center;margin-top:2.5rem}
